@@ -1,55 +1,90 @@
-# MediTrack: Processor-Free Medication Reminder SoC
+# MediTrack Event Queue – CI and Regression Testing
 
-MediTrack is a digital System-on-Chip (SoC) designed in Verilog HDL for reliable, human-centred medication reminder and compartment access management. It is designed to operate offline-first with zero software or network dependency for core life-safety reminders, while offering an asynchronous telemetry channel for remote caregiver monitoring.
+## Project Overview
 
-## Key Features
-- **15 Configurable Schedule Slots:** Supporting 4 medication IDs with programmable hours and minutes (slots 0 to 14).
-- **Hardware Schedule Matcher:** Compares real-time clock counter with enabled schedule records.
-- **Simultaneous Event Queue:** Safely buffers and arbitrates concurrent dose events.
-- **Reminder State Machine:** Orchestrates reminder lifecycle, user alerts, and strict priority arbitration.
-- **Debounced Acknowledgement Unit:** Synchronizes and debounces physical button inputs.
-- **Deterministic Timeout Detector:** Triggers missed reminder events after configurable idle intervals.
-- **Peripheral Access Control:** Safe single-compartment unlock logic and visual/audible alarms.
-- **Isolated Caregiver Interface:** Telemetry FIFO prevents external backpressure from impacting local timing.
+This repository contains an isolated version of the MediTrack event queue module, developed in Verilog HDL.
 
-## Team Architecture & Ownership
-- **Person 1:** Configuration Interface, Schedule Memory, Caregiver Interface.
-- **Person 2:** Timer Unit, Schedule Matcher, Simulation Automation.
-- **Person 3:** Event Queue, Dose Tracker, System Testbench Coordination.
-- **Person 4 (Team Lead):** Reminder Controller, Acknowledgement Unit, Missed Dose Detector, Master Verification Coordination.
-- **Person 5:** Compartment Controller, Display Controller, Alert Controller, Synthesis & Physical Design Lead.
+The project focuses on improving the reliability of the existing event queue through functional verification, automated regression testing, and continuous integration.
 
-## Directory Structure
-```
-MediTrack/
-├── docs/                # Architecture, interface contracts, verification plans
-├── rtl/                 # Verilog RTL source files organized by subsystem
-│   ├── top/             # Top-level SoC wrapper (medi_soc_top.v)
-│   ├── configuration/   # Config bus & schedule memory
-│   ├── timing/          # Timer & matcher
-│   ├── events/          # FIFO queue & accounting tracker
-│   ├── reminder/        # Reminder controller, debouncer, timeout detector
-│   ├── peripherals/     # Compartment lock, display, and alert drivers
-│   └── communication/   # Caregiver telemetry interface
-├── tb/                  # Testbenches
-│   ├── unit/            # Module-level unit testbenches
-│   └── system/          # Top-level integration testbenches
-├── sim/                 # Simulation makefiles and configuration
-├── scripts/             # Automated test runners (Linux .sh & Windows .bat)
-├── synthesis/           # Yosys synthesis scripts and reports
-└── physical_design/     # Constraints and preliminary OpenROAD configs
+The objective is to ensure that changes to the event queue are tested automatically and that functional errors are detected before they can be integrated into the codebase.
+
+## Project Objectives
+
+- Examine the existing Verilog event queue implementation.
+- Investigate important FIFO boundary conditions and potential functional failures.
+- Improve the existing testbench with self-checking verification.
+- Automate compilation and simulation using GitHub Actions.
+- Detect functional regressions through controlled testing.
+- Ensure failed simulations produce unsuccessful CI results.
+
+## Project Structure
+
+```text
+new_demo/
+├── event_queue.v
+├── tb_event_queue.v
+├── README.md
+└── .gitignore
 ```
 
-## Running Simulations
-Ensure [Icarus Verilog](http://iverilog.icarus.com/) and [GTKWave](http://gtkwave.sourceforge.net/) are installed.
+The GitHub Actions workflow will be maintained in:
 
-### On Windows:
-```cmd
-scripts\run_tests.bat
+```text
+.github/
+└── workflows/
+    └── ci.yml
 ```
 
-### On Linux / macOS:
-```bash
-chmod +x scripts/*.sh
-./scripts/run_tests.sh
-```
+## Technologies Used
+
+- **Verilog HDL:** Hardware description and event queue implementation.
+- **Icarus Verilog:** Compilation and simulation.
+- **GTKWave:** Optional waveform inspection.
+- **GitHub:** Source code management and version control.
+- **GitHub Actions:** Automated continuous integration and regression testing.
+
+## Verification Scope
+
+The verification process will examine the event queue's behaviour under different operating conditions, including:
+
+- Reset behaviour.
+- Single and multiple event insertion.
+- Event ordering and removal.
+- Simultaneous enqueue and dequeue operations.
+- Full and empty queue transitions.
+- Queue overflow detection.
+- Boundary-condition handling.
+
+Additional test cases will be introduced where necessary to improve verification coverage.
+
+## Continuous Integration
+
+GitHub Actions will be configured to automate the verification process whenever changes are pushed or pull requests are created.
+
+The workflow will:
+
+1. Set up the required Verilog simulation environment.
+2. Compile the event queue and its testbench using Icarus Verilog.
+3. Execute the simulation.
+4. Report verification failures.
+5. Return an unsuccessful CI status when a test fails.
+
+## Regression Testing
+
+A controlled modification will be introduced to demonstrate that the testbench can detect an incorrect event queue behaviour.
+
+The regression experiment will involve:
+
+1. Running the original implementation to establish a baseline.
+2. Introducing a deliberate functional defect.
+3. Executing the testbench and observing the failure.
+4. Confirming that GitHub Actions detects the failed verification.
+5. Restoring the correct implementation and confirming successful verification.
+
+## Project Goal
+
+The final objective is to establish a reliable and repeatable verification process for the MediTrack event queue, ensuring that functional regressions are identified before changes are integrated into the repository.
+
+---
+
+**Project Focus:** Verilog Functional Verification | Regression Testing | Continuous Integration
