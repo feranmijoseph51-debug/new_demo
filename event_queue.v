@@ -1,5 +1,5 @@
 module event_queue #(
-    parameter QUEUE_DEPTH = 15
+    parameter QUEUE_DEPTH = 14
 )(
     input wire clk,
     input wire rst_n,
@@ -53,7 +53,7 @@ module event_queue #(
             count_next = count_next - 1;
         end
         // STEP 2: Add every slot indicated by due_vector
-        for (i = 0; i < 15; i = i + 1) begin
+        for (i = 0; i < 14; i = i + 1) begin
             if(due_vector[i]) begin
                 
                 if(count_next < QUEUE_DEPTH) begin
