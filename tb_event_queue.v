@@ -14,7 +14,7 @@ module tb_event_queue;
     wire queue_overflow;
 
     event_queue #(
-        .QUEUE_DEPTH(15)
+        .QUEUE_DEPTH(14)
     ) dut (
         .clk(clk),
         .rst_n(rst_n),
