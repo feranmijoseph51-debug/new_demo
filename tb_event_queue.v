@@ -46,7 +46,7 @@ module tb_event_queue;
 
         end
         else begin
-            $display("TEST FAILED: FIFO is not empty after reset");
+            $fatal(1,"TEST FAILED: FIFO is not empty after reset");
         end
         // TEST 2: Enqueue one medication event
         #9;
@@ -60,7 +60,7 @@ module tb_event_queue;
 
         end
         else begin
-            $display("TEST FAILED: Single event enqueue failed");
+            $fatal(1,"TEST FAILED: Single event enqueue failed");
         end
         // TEST 3: Enqueue multiple simultaneous events
         #9;
@@ -75,7 +75,7 @@ module tb_event_queue;
 
         end
         else begin
-            $display("TEST FAILED: Multiple event enqueue failed");
+            $fatal(1,"TEST FAILED: Multiple event enqueue failed");
         end
         // Dequeue the existing head event (slot 3)
         #3;
@@ -89,7 +89,7 @@ module tb_event_queue;
             $display("TEST PASSED: Slot 0 is next");
         end
         else begin
-            $display("TEST FAILED: Expected slot 0");
+            $fatal(1,"TEST FAILED: Expected slot 0");
         end
         // TEST 4: Accept slot 0 and check that slot 2 is next
         #3;
@@ -101,7 +101,7 @@ module tb_event_queue;
         if (event_slot == 2 && event_valid == 1) begin
             $display("TEST PASSED: Slot 2 is next");
         end else begin
-            $display("TEST FAILED: Expected slot 2");
+            $fatal(1,"TEST FAILED: Expected slot 2");
         end
 
         // TEST 5: Accept slot 2 and check that slot 4 is next
@@ -114,7 +114,7 @@ module tb_event_queue;
         if (event_slot == 4 && event_valid == 1) begin
             $display("TEST PASSED: Slot 4 is next");
         end else begin
-            $display("TEST FAILED: Expected slot 4");
+            $fatal(1,"TEST FAILED: Expected slot 4");
         end
 
         // TEST 6: Accept slot 4 and check that FIFO is empty
@@ -127,7 +127,7 @@ module tb_event_queue;
         if (queue_empty == 1 && event_valid == 0) begin
             $display("TEST PASSED: FIFO is empty after all events are accepted");
         end else begin
-            $display("TEST FAILED: FIFO should be empty");
+            $fatal(1,"TEST FAILED: FIFO should be empty");
         end
         // TEST 7: Enqueue slot 5
         #3;
@@ -139,7 +139,7 @@ module tb_event_queue;
         if (event_valid == 1 && event_slot == 5) begin
             $display("TEST PASSED: Slot 5 enqueued");
         end else begin
-            $display("TEST FAILED: Slot 5 enqueue failed");
+            $fatal(1,"TEST FAILED: Slot 5 enqueue failed");
         end
 
         // TEST 8: Simultaneously dequeue slot 5 and enqueue slot 8
@@ -154,7 +154,7 @@ module tb_event_queue;
         if (event_valid == 1 && event_slot == 8) begin
             $display("TEST PASSED: Simultaneous enqueue and dequeue");
         end else begin
-            $display("TEST FAILED: Simultaneous enqueue and dequeue");
+            $fatal(1,"TEST FAILED: Simultaneous enqueue and dequeue");
         end
         // TEST 9: Fill the remaining FIFO positions
         #2;
@@ -166,14 +166,14 @@ module tb_event_queue;
         if (queue_full == 1 && event_valid == 1 && event_slot == 8) begin
             $display("TEST PASSED: FIFO reached full capacity");
         end else begin
-            $display("TEST FAILED: FIFO did not reach full capacity");
+            $fatal(1,"TEST FAILED: FIFO did not reach full capacity");
         end
 
         // TEST 10: Check that overflow is detected
         if (queue_overflow == 1) begin
             $display("TEST PASSED: FIFO overflow detected");
         end else begin
-            $display("TEST FAILED: FIFO overflow not detected");
+            $fatal(1,"TEST FAILED: FIFO overflow not detected");
         end
 
         // TEST 11: Check that overflow signal clears
@@ -182,8 +182,9 @@ module tb_event_queue;
         if (queue_overflow == 0 && queue_full == 1) begin
             $display("TEST PASSED: Overflow cleared while FIFO remains full");
         end else begin
-            $display("TEST FAILED: Overflow signal did not clear correctly");
+            $fatal(1,"TEST FAILED: Overflow signal did not clear correctly");
         end
+        
         $finish;
     end
     
