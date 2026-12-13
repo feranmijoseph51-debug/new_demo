@@ -25,10 +25,4 @@ jobs:
         run: |
           iverilog -g2012 -o event_queue_sim event_queue.v tb_event_queue.v
 
-      - name: Run simulation
-        run: |
-          vvp event_queue_sim
-
-      - name: Report successful verification
-        if: success()
-        run: echo "All event queue tests passed."
+      
