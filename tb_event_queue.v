@@ -184,6 +184,18 @@ module tb_event_queue;
         end else begin
             $fatal(1,"TEST FAILED: Overflow signal did not clear correctly");
         end
+        #6;
+        event_accept = 1;
+        due_vector = 15'b000000000000001;
+        #10;
+        event_accept = 0;
+        due_vector = 15'b000000000000000;
+        #1;
+        if (queue_full == 1 && queue_overflow == 0) begin
+            $display("TEST PASSED: Fifo simultaneously enqueud and dequeued successfully")
+        end else begin
+            $fatal(1,"TEST FAILED")
+        end
         
         
         $finish;
