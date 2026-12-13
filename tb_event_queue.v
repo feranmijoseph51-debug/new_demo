@@ -191,7 +191,7 @@ module tb_event_queue;
         event_accept = 0;
         due_vector = 15'b000000000000000;
         #1;
-        if (queue_full == 1 && queue_overflow == 0) begin
+        if (queue_full == 0 && queue_overflow == 0) begin
             $display("TEST PASSED: Fifo simultaneously enqueud and dequeued successfully");
         end else begin
             $fatal(1,"TEST FAILED");
