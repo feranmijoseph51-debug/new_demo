@@ -56,7 +56,7 @@ module event_queue #(
         for (i = 0; i < 14; i = i + 1) begin
             if(due_vector[i]) begin
                 
-                if(count_next < QUEUE_DEPTH) begin
+                if(count < QUEUE_DEPTH) begin
                     fifo_next[count_next] = i;
                     count_next = count_next + 1;
                 end
